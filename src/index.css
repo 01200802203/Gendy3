@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F8F9FB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F4F8;
+  --color-line: #DCE3EC;
+  --color-line-strong: #C4CFDD;
+  --color-ink: #0F1F2E;
+  --color-ink-muted: #4D6073;
+  --color-ink-soft: #6C7F92;
+  --color-teal: #0C5E6B;
+  --color-teal-hover: #084852;
+  --color-teal-tint: #EAF3F5;
+  --color-brass: #8F6320;
+  --color-brass-tint: #F7F1E6;
+  --color-success: #116B45;
+  --color-success-tint: #EAF5F0;
+  --color-warning: #92560A;
+  --color-warning-tint: #FAF2E5;
+  --color-danger: #A6292E;
+  --color-danger-tint: #FBECEE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0C5E6B;
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

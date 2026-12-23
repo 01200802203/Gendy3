@@ -1,0 +1,35 @@
+name = "gendy-platform"
+compatibility_date = "2026-01-15"
+pages_build_output_dir = "dist"
+
+# ملاحظة مهمة:
+# عند النشر عبر GitHub على Cloudflare Pages، تُربط قاعدة البيانات D1 باسم (DB)
+# وحاوية التخزين R2 باسم (MEDIA) مباشرةً من لوحة Cloudflare:
+# Settings -> Bindings -> Add binding
+# لا تضع أي معرّفات وهمية أو مفاتيح سرية داخل هذا الملف.
+
+[vars]
+WEBAUTHN_RP_NAME = "Al-Jundi"
+
+# ملاحظة: يتم تحديد WEBAUTHN_RP_ID و WEBAUTHN_ORIGIN تلقائيًا من رابط النشر الفعلي (HTTPS).
+# يمكنك النشر مجانًا وبدون بطاقة بنكية باستخدام D1 (DB) فقط — تعمل المرفقات تلقائيًا داخل D1 حتى 1 ميجابايت.
+# حاوية R2 (MEDIA) اختيارية فقط لأن Cloudflare تطلب بطاقة بنكية لتفعيلها.
+
+# (اختياري للنشر اليدوي عبر Wrangler CLI فقط)
+# أزل علامة # واستبدل القيم الحقيقية بعد تنفيذ:
+#   npx wrangler d1 create gendy-db
+#   npx wrangler r2 bucket create gendy-media
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "gendy-db"
+# database_id = "<ضع المعرّف الحقيقي من Cloudflare هنا>"
+# migrations_dir = "migrations"
+#
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "gendy-media"
+#
+# الأسرار تُضبط من لوحة Cloudflare أو بالأوامر التالية (لا تُكتب هنا أبدًا):
+#   npx wrangler pages secret put SESSION_SECRET
+#   npx wrangler pages secret put TEACHER_SETUP_CODE

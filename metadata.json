@@ -1,0 +1,6 @@
+{
+  "name": "Gendy (الجندي)",
+  "description": "منصة تعليمية مصرية متكاملة للمعلمين والطلاب (التعليم العام والأزهري) متوافقة مع Cloudflare Pages وWorkers وD1 وR2 مع تحقق المعلم عبر WebAuthn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
